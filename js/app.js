@@ -1,7 +1,9 @@
 // ============================================================
-// Community Compass / Boussole communautaire — app logic
-// Vanilla JS, no build step. Data comes from data/orgs.js
+// Community Compass / Boussole communautaire / Brújula comunitaria
+// App logic — vanilla JS, no build step. Data comes from data/orgs.js
 // (CC_ORGS, CC_CATEGORIES, CC_MUNICIPALITIES globals).
+// Languages: fr (default), en, es. Org-level fields fall back
+// es → fr → en when a translation is missing.
 // ============================================================
 
 (function () {
@@ -19,7 +21,7 @@
       crisisEmergency: "Urgence : 911",
       crisisSuicide: "Crise / idées suicidaires : 988 (appel ou texto)",
       crisisInfoSocial: "Info-Social : 811, option 2",
-      demoBanner: "Version de démonstration — les coordonnées affichées sont des exemples à valider avant le lancement.",
+      demoBanner: "Version de démonstration — les coordonnées proviennent de sources publiques et restent à confirmer auprès des organismes.",
       stepOf: (n) => `Étape ${n} de 3`,
       w1Title: "De quel type d'aide avez-vous besoin?",
       w1Sub: "Choisissez la catégorie qui ressemble le plus à votre situation.",
@@ -61,13 +63,12 @@
       basedIn: "Basé à",
       crisisBadge: "24/7",
       unverifiedBadge: "Coordonnées à valider",
-      langFr: "Français",
-      langEn: "English",
+      langNames: { fr: "Français", en: "English", es: "Español" },
       aboutTitle: "À propos de la Boussole communautaire",
       aboutBody: [
         "La Boussole communautaire aide les gens du Haut-Saint-Laurent à trouver rapidement l'organisme communautaire ou le service qui répond à leur besoin : aide alimentaire, santé mentale, soutien aux familles, dépendances, logement et plus.",
-        "Répondez à trois questions simples et l'application vous suggère les ressources les plus pertinentes — ou parcourez le répertoire complet à votre rythme. Tout est gratuit, confidentiel et disponible en français et en anglais.",
-        "Cette version est une démonstration : les organismes listés sont représentatifs de la région, mais leurs coordonnées doivent être validées avant le lancement public. Vous représentez un organisme? Écrivez-nous pour ajouter ou corriger vos informations.",
+        "Répondez à trois questions simples et l'application vous suggère les ressources les plus pertinentes — ou parcourez le répertoire complet à votre rythme. Tout est gratuit et confidentiel, en français, en anglais et en espagnol.",
+        "Cette version est une démonstration : les coordonnées proviennent de sources publiques (sites des organismes, CDC du Haut-Saint-Laurent, 211) et doivent être confirmées avant le lancement public. Vous représentez un organisme? Écrivez-nous pour ajouter ou corriger vos informations.",
         "En tout temps, le 211 (téléphone ou texto) est la porte d'entrée officielle vers les services communautaires du Québec."
       ],
       aboutCredit: "Un projet citoyen propulsé par strAI.ca",
@@ -84,7 +85,7 @@
       crisisEmergency: "Emergency: 911",
       crisisSuicide: "Suicide crisis: 988 (call or text)",
       crisisInfoSocial: "Info-Social: 811, option 2",
-      demoBanner: "Demo version — contact details shown are placeholders awaiting verification before launch.",
+      demoBanner: "Demo version — contact details come from public sources and still need to be confirmed with each organization.",
       stepOf: (n) => `Step ${n} of 3`,
       w1Title: "What kind of help do you need?",
       w1Sub: "Pick the category that feels closest to your situation.",
@@ -126,20 +127,85 @@
       basedIn: "Based in",
       crisisBadge: "24/7",
       unverifiedBadge: "Contact info to verify",
-      langFr: "Français",
-      langEn: "English",
+      langNames: { fr: "Français", en: "English", es: "Español" },
       aboutTitle: "About Community Compass",
       aboutBody: [
         "Community Compass helps people in the Haut-Saint-Laurent quickly find the community organization or service that meets their need: food assistance, mental health, family support, addiction, housing and more.",
-        "Answer three simple questions and the app suggests the most relevant resources — or browse the full directory at your own pace. Everything is free, confidential, and available in English and French.",
-        "This version is a demonstration: the organizations listed are representative of the region, but their contact details must be verified before a public launch. Do you run an organization? Write to us to add or correct your information.",
+        "Answer three simple questions and the app suggests the most relevant resources — or browse the full directory at your own pace. Everything is free and confidential, in English, French and Spanish.",
+        "This version is a demonstration: contact details come from public sources (org websites, the CDC du Haut-Saint-Laurent, 211) and must be confirmed before a public launch. Do you run an organization? Write to us to add or correct your information.",
         "At any time, 211 (phone or text) is the official gateway to community services across Quebec."
       ],
       aboutCredit: "A civic project powered by strAI.ca",
       footerDisclaimer: "Information is provided as a guide only. In an emergency, call 911.",
       skipToContent: "Skip to content"
+    },
+    es: {
+      appName: "Brújula comunitaria",
+      tagline: "Encontrar ayuda en el Haut-Saint-Laurent",
+      navFind: "Buscar ayuda",
+      navDir: "Directorio",
+      navAbout: "Acerca de",
+      crisisLabel: "¿Necesita ayuda ahora mismo?",
+      crisisEmergency: "Emergencia: 911",
+      crisisSuicide: "Crisis / ideas suicidas: 988 (llamada o texto)",
+      crisisInfoSocial: "Info-Social: 811, opción 2",
+      demoBanner: "Versión de demostración — los datos de contacto provienen de fuentes públicas y todavía deben confirmarse con cada organismo.",
+      stepOf: (n) => `Paso ${n} de 3`,
+      w1Title: "¿Qué tipo de ayuda necesita?",
+      w1Sub: "Elija la categoría que más se parezca a su situación.",
+      notSure: "No estoy seguro/a — ver todo el directorio",
+      w2Title: "¿Para quién busca ayuda?",
+      w2Sub: "Esto nos ayuda a sugerir los servicios adecuados. Puede omitir esta pregunta.",
+      whoYouth: "Un/a joven (menos de 18 años)",
+      whoAdult: "Un adulto",
+      whoSenior: "Una persona mayor (65+)",
+      whoFamily: "Una familia",
+      whoSkip: "Prefiero no responder",
+      w3Title: "¿En qué municipio se encuentra?",
+      w3Sub: "La mayoría de los organismos atienden a toda la región, pero algunos están más cerca de usted.",
+      anywhere: "En toda la región (MRC)",
+      chooseMuni: "Elegir un municipio…",
+      back: "← Atrás",
+      restart: "↺ Empezar de nuevo",
+      resultsTitle: "Recursos sugeridos",
+      resultsCount: (n) => n === 1 ? "1 organismo encontrado" : `${n} organismos encontrados`,
+      resultsNone: "Ningún organismo corresponde a esos criterios.",
+      resultsNoneTip: "Amplíe su búsqueda, consulte el directorio completo o marque el 211 (gratuito y confidencial, 7 días a la semana) para hablar con alguien que conoce los recursos de la región (servicio en francés e inglés).",
+      browseAll: "Ver todo el directorio",
+      searchPlaceholder: "Buscar un organismo o un servicio…",
+      allCats: "Todas las categorías",
+      allMunis: "Toda la región",
+      dirTitle: "Directorio de organismos",
+      dirCount: (n) => n === 1 ? "1 organismo" : `${n} organismos`,
+      cardDetails: "Contacto y detalles",
+      cardServices: "Servicios ofrecidos",
+      cardAddress: "Dirección",
+      cardPhone: "Teléfono",
+      cardEmail: "Correo electrónico",
+      cardWebsite: "Sitio web",
+      cardHours: "Horario",
+      cardCost: "Costo",
+      cardLangs: "Idiomas",
+      cardServes: "Territorio atendido",
+      servesAll: "Toda la MRC del Haut-Saint-Laurent",
+      basedIn: "Ubicado en",
+      crisisBadge: "24/7",
+      unverifiedBadge: "Datos por verificar",
+      langNames: { fr: "Français", en: "English", es: "Español" },
+      aboutTitle: "Acerca de la Brújula comunitaria",
+      aboutBody: [
+        "La Brújula comunitaria ayuda a la gente del Haut-Saint-Laurent a encontrar rápidamente el organismo comunitario o el servicio que responde a su necesidad: ayuda alimentaria, salud mental, apoyo a las familias, adicciones, vivienda y más.",
+        "Responda tres preguntas sencillas y la aplicación le sugiere los recursos más pertinentes — o consulte el directorio completo a su propio ritmo. Todo es gratuito y confidencial, en español, francés e inglés.",
+        "Esta versión es una demostración: los datos provienen de fuentes públicas (sitios de los organismos, la CDC du Haut-Saint-Laurent, el 211) y deben confirmarse antes del lanzamiento público. ¿Representa usted un organismo? Escríbanos para agregar o corregir su información.",
+        "Nota: muchos organismos atienden en francés o inglés. El campo «Idiomas» de cada ficha indica si hay servicio en español."
+      ],
+      aboutCredit: "Un proyecto ciudadano impulsado por strAI.ca",
+      footerDisclaimer: "La información se ofrece únicamente a título indicativo. En caso de emergencia, llame al 911.",
+      skipToContent: "Ir al contenido"
     }
   };
+
+  const LANGS = ["fr", "en", "es"];
 
   // ---------- state ----------
   // localStorage can throw (private browsing, sandboxed embeds) — degrade to in-session only.
@@ -148,16 +214,24 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (_) { /* no persistence */ } }
   };
   const saved = storage.get("cc-lang");
+  const browserLang = (navigator.language || "fr").toLowerCase();
+  const detected = browserLang.startsWith("en") ? "en" : browserLang.startsWith("es") ? "es" : "fr";
   const state = {
-    lang: saved || (navigator.language && navigator.language.toLowerCase().startsWith("en") ? "en" : "fr"),
+    lang: LANGS.includes(saved) ? saved : detected,
     view: "wizard",
     wizard: { step: 1, category: null, who: null, muni: null },
     dir: { q: "", cat: "all", muni: "all" }
   };
 
   const t = (key) => I18N[state.lang][key];
+  // Localize an org-level {fr, en, es} field with fallback es → fr → en.
+  const loc = (obj) => {
+    if (obj == null) return "";
+    return obj[state.lang] != null && obj[state.lang] !== "" ? obj[state.lang]
+      : (obj.fr != null && obj.fr !== "" ? obj.fr : (obj.en != null ? obj.en : ""));
+  };
   const catById = (id) => CC_CATEGORIES.find((c) => c.id === id);
-  const catLabel = (id) => { const c = catById(id); return c ? c[state.lang] : id; };
+  const catLabel = (id) => { const c = catById(id); return c ? (c[state.lang] || c.fr) : id; };
 
   const esc = (s) => String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -194,10 +268,11 @@
       if (cat !== "all" && !o.categories.includes(cat)) return false;
       if (muni !== "all" && !(o.serves.includes("all") || o.serves.includes(muni))) return false;
       if (needle) {
+        const svc = o.services;
         const hay = [
           o.name,
-          o.desc.fr, o.desc.en,
-          o.services.fr.join(" "), o.services.en.join(" "),
+          o.desc.fr, o.desc.en, o.desc.es,
+          (svc.fr || []).join(" "), (svc.en || []).join(" "), (svc.es || []).join(" "),
           o.categories.map(catLabel).join(" "),
           o.basedIn
         ].join(" ").toLowerCase();
@@ -234,7 +309,6 @@
       { id: "directory", label: t("navDir") },
       { id: "about", label: t("navAbout") }
     ];
-    const other = state.lang === "fr" ? "en" : "fr";
     return `
       <a class="skip-link" href="#main">${esc(t("skipToContent"))}</a>
       <header class="site-header">
@@ -246,10 +320,14 @@
               <small>${esc(t("tagline"))}</small>
             </span>
           </div>
-          <button class="lang-toggle" data-action="lang" data-lang="${other}"
-                  aria-label="${other === "en" ? "Switch to English" : "Passer au français"}">
-            ${other === "en" ? "EN" : "FR"}
-          </button>
+          <div class="lang-switch" role="group" aria-label="Langue / Language / Idioma">
+            ${LANGS.map((l) => `
+              <button class="lang-btn ${state.lang === l ? "active" : ""}"
+                      data-action="lang" data-lang="${l}"
+                      aria-pressed="${state.lang === l}"
+                      aria-label="${esc(t("langNames")[l])}">${l.toUpperCase()}</button>
+            `).join("")}
+          </div>
         </div>
         <nav class="container site-nav" aria-label="Navigation">
           ${nav.map((n) => `
@@ -295,7 +373,7 @@
         ${CC_CATEGORIES.map((c) => `
           <button class="cat-card" data-action="pick-category" data-cat="${c.id}">
             <span class="cat-icon" aria-hidden="true">${c.icon}</span>
-            <span>${esc(c[state.lang])}</span>
+            <span>${esc(c[state.lang] || c.fr)}</span>
           </button>
         `).join("")}
       </div>
@@ -347,9 +425,10 @@
     const w = state.wizard;
     const orgs = matchOrgs({ category: w.category, who: w.who || null, muni: w.muni || null });
     const cat = w.category ? catById(w.category) : null;
+    const whoLabels = { youth: t("whoYouth"), adult: t("whoAdult"), senior: t("whoSenior"), family: t("whoFamily") };
     const chips = [
       cat ? `${cat.icon} ${catLabel(cat.id)}` : null,
-      w.who ? t("who" + w.who.charAt(0).toUpperCase() + w.who.slice(1)) : null,
+      w.who ? whoLabels[w.who] : null,
       w.muni || null
     ].filter(Boolean);
     return `
@@ -385,7 +464,7 @@
           <select id="dir-cat" class="select" aria-label="${esc(t("allCats"))}">
             <option value="all">${esc(t("allCats"))}</option>
             ${CC_CATEGORIES.map((c) => `
-              <option value="${c.id}" ${d.cat === c.id ? "selected" : ""}>${esc(c[state.lang])}</option>
+              <option value="${c.id}" ${d.cat === c.id ? "selected" : ""}>${esc(c[state.lang] || c.fr)}</option>
             `).join("")}
           </select>
           <select id="dir-muni" class="select" aria-label="${esc(t("allMunis"))}">
@@ -402,10 +481,12 @@
   }
 
   function renderOrgCard(o) {
-    const L = state.lang;
     const servesText = o.serves.includes("all")
       ? t("servesAll")
       : o.serves.join(", ");
+    const services = o.services[state.lang] && o.services[state.lang].length
+      ? o.services[state.lang]
+      : (o.services.fr && o.services.fr.length ? o.services.fr : (o.services.en || []));
     const row = (label, valueHtml) => valueHtml
       ? `<div class="detail-row"><dt>${esc(label)}</dt><dd>${valueHtml}</dd></div>` : "";
     return `
@@ -421,21 +502,21 @@
           const c = catById(cid);
           return `<span class="chip small">${c ? c.icon + " " : ""}${esc(catLabel(cid))}</span>`;
         }).join(" ")}</p>
-        <p class="org-desc">${esc(o.desc[L])}</p>
+        <p class="org-desc">${esc(loc(o.desc))}</p>
         <p class="org-loc">📍 ${esc(t("basedIn"))} ${esc(o.basedIn)}</p>
         <details>
           <summary>${esc(t("cardDetails"))}</summary>
           <div class="org-details">
             <h3>${esc(t("cardServices"))}</h3>
-            <ul>${o.services[L].map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+            <ul>${services.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
             <dl>
               ${row(t("cardAddress"), o.address ? esc(o.address) : "")}
               ${row(t("cardPhone"), o.phone ? `<a href="tel:${esc(o.phone.replace(/[^\d+]/g, ""))}">${esc(o.phone)}</a>` : "")}
               ${row(t("cardEmail"), o.email ? `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : "")}
-              ${row(t("cardWebsite"), o.website ? `<a href="${esc(o.website)}" target="_blank" rel="noopener">${esc(o.website)}</a>` : "")}
-              ${row(t("cardHours"), o.hours && o.hours[L] ? esc(o.hours[L]) : "")}
-              ${row(t("cardCost"), o.cost && o.cost[L] ? esc(o.cost[L]) : "")}
-              ${row(t("cardLangs"), o.languages.map((l) => l === "fr" ? t("langFr") : t("langEn")).join(" · "))}
+              ${row(t("cardWebsite"), o.website ? `<a href="${esc(o.website)}" target="_blank" rel="noopener">${esc(o.website.replace(/^https?:\/\//, ""))}</a>` : "")}
+              ${row(t("cardHours"), esc(loc(o.hours)))}
+              ${row(t("cardCost"), esc(loc(o.cost)))}
+              ${row(t("cardLangs"), o.languages.map((l) => t("langNames")[l] || l).join(" · "))}
               ${row(t("cardServes"), esc(servesText))}
             </dl>
           </div>
