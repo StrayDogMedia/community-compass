@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Besoin d'aide maintenant — Community Compass</title>
+<meta name="description" content="Lignes d'urgence et de crise disponibles 24 h sur 24 dans le Haut-Saint-Laurent.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/crisis.css">
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  CRITICAL PAGE — READ BEFORE EDITING
+
+  This page must keep working with NO JavaScript, NO network, and NO
+  cached JSON. Someone may open it in a crisis, offline, at 3 a.m.
+
+  RULES:
+  1. Never add a <script> tag to this page.
+  2. Never make a number here depend on a build, a fetch, or a JSON file.
+     Everything below is hardcoded on purpose.
+  3. Never add a number without verifying it against the operator's OWN
+     site on the day you add it, and recording the source + date here.
+  4. This page is precached by the service worker at install.
+
+  VERIFIED NUMBERS — source and date of verification:
+  · 911  — universal emergency (Canada). Verified 2026-08-01.
+  · 988  — Suicide Crisis Helpline. Call or text, 24/7, FR/EN. In Québec
+           calls/texts route to local Québec services.
+           https://988.ca/ and https://crtc.gc.ca/eng/phone/988.htm
+           Verified 2026-08-01.
+  · 811  — Info-Santé / Info-Social. Option 2 reaches a psychosocial
+           worker. Free, confidential, 24/7, 365 days.
+           https://www.quebec.ca/en/health/finding-a-resource/info-social-811
+           Verified 2026-08-01.
+  · 1-866-APPELLE (1-866-277-3553) — Ligne québécoise de prévention du
+           suicide. https://www.quebec.ca/ Verified 2026-08-01.
+
+  NEXT RE-VERIFICATION DUE: 2026-11-01 (90 days — public-health cadence)
+  ═══════════════════════════════════════════════════════════════════
+-->
+</head>
+<body class="urgence">
+
+<a class="skip" href="#lignes">Aller aux numéros</a>
+
+<header class="urgence-head">
+  <a class="back" href="/" aria-label="Retour à l'accueil">← Community Compass</a>
+  <h1>Besoin d'aide maintenant</h1>
+  <p class="lede">Ces lignes répondent 24 heures sur 24, tous les jours. L'appel est gratuit et confidentiel.</p>
+</header>
+
+<main id="lignes">
+
+  <a class="crise crise-911" href="tel:911">
+    <span class="crise-num">911</span>
+    <span class="crise-lbl">
+      <strong>Danger immédiat</strong>
+      <span>Urgence — police, ambulance, incendie</span>
+    </span>
+  </a>
+
+  <a class="crise" href="tel:988">
+    <span class="crise-num">988</span>
+    <span class="crise-lbl">
+      <strong>Pensées suicidaires ou détresse</strong>
+      <span>Ligne d'aide en cas de crise de suicide · appel ou texto · français et anglais</span>
+    </span>
+  </a>
+
+  <a class="crise" href="tel:811">
+    <span class="crise-num">811</span>
+    <span class="crise-lbl">
+      <strong>Besoin de parler à un intervenant</strong>
+      <span>Info-Social — faites le 2 · conseil psychosocial gratuit</span>
+    </span>
+  </a>
+
+  <a class="crise" href="tel:18662773553">
+    <span class="crise-num">1&nbsp;866<br>APPELLE</span>
+    <span class="crise-lbl">
+      <strong>Ligne québécoise de prévention du suicide</strong>
+      <span>1 866 277-3553 · pour vous ou pour un proche</span>
+    </span>
+  </a>
+
+  <p class="note">
+    Si vous n'êtes pas certain de qui appeler, faites le <strong>811</strong> et
+    choisissez l'option&nbsp;2. On vous orientera vers la bonne ressource.
+  </p>
+
+  <!-- Local 24/7 organisations are injected below from the cached directory
+       when it is available. This block degrades to nothing if the JSON is
+       missing, stale, or fails to parse — the numbers above still work. -->
+  <section id="local-crise" hidden>
+    <h2>Organismes locaux ouverts 24 h/24</h2>
+    <div id="local-crise-list"></div>
+  </section>
+
+</main>
+
+<footer class="urgence-foot">
+  <p>
+    Community Compass est un répertoire indépendant. Il n'est affilié à aucune
+    municipalité ni à aucun organisme public.
+    <a href="/fr/a-propos/">À propos et limites</a>
+  </p>
+</footer>
+
+</body>
+</html>

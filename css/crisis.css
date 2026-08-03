@@ -1,0 +1,260 @@
+/* ============================================================
+   Community Compass — design system
+   ------------------------------------------------------------
+   Single source of truth for tokens. Pages must NOT re-declare
+   :root tokens (this is the drift bug that bit the Observer site).
+
+   DELIBERATELY NOT the Ormstown Observer's skin, for three reasons:
+
+   1. LEGAL. The whole point of the Community Compass name is that the
+      product must not imply affiliation. Shipping the Observer's
+      Libre Baskerville / warm-paper / #b5161b identity would visually
+      assert exactly the endorsement the naming strategy denies.
+   2. RED MEANS EMERGENCY. The Observer's brand accent is red. In a
+      crisis directory red must mean danger and nothing else, so the
+      brand colour here is deliberately NOT red.
+   3. AUDIENCE. This is read by a senior squinting at a phone, a
+      newcomer reading a second language, and someone in acute
+      distress. That needs a high-x-height system sans at 18px, not a
+      low-contrast broadsheet serif at 16px.
+
+   NO WEBFONTS. System stack only. This removes a third-party origin,
+   a render-blocking dependency on rural 3G, one more thing for the
+   service worker to cache, and a Google request from a public-services
+   app. It is also what lets the CSP be default-src 'none' with no
+   font-src at all.
+
+   The TOKEN ARCHITECTURE is inherited from the Observer wholesale —
+   same variable names, same dark-mode mechanism, same pre-paint theme
+   script. Reuse the system, replace the skin.
+   ============================================================ */
+
+:root {
+  --cc-css: 1;              /* sentinel */
+  color-scheme: light;
+
+  /* ── Ink & paper — cool neutral, deliberately not the Observer's cream ── */
+  --ink:          #14181d;
+  --ink-soft:     #4a5560;
+  --paper:        #ffffff;
+  --paper-dark:   #eef1f4;
+  --surface-card: #ffffff;
+  --hair:         #d5dbe1;
+  --border-warm:  #c2cad3;
+
+  /* ── Brand: deep teal. Trustworthy, civic, and NOT red. ── */
+  --brand:        #0f5f6b;
+  --brand-press:  #0a464f;
+  --brand-bg:     #e4f1f2;
+
+  /* ── Danger: reserved exclusively for emergency/crisis affordances.
+        Never use these for branding, links, or emphasis. ── */
+  --danger:       #b3261e;
+  --danger-press: #8c1b15;
+  --danger-bg:    #fdecea;
+
+  /* ── Trust signals ── */
+  --verified:     #1b6b3a;
+  --stale:        #8a6d1f;
+  --stale-bg:     #fff6e0;
+
+  --link:         var(--brand);
+  --text-on-brand:#ffffff;
+  --focus:        #0a6cff;
+
+  /* ── Spacing scale (same steps as the Observer) ── */
+  --s1: 6px;  --s2: 10px; --s3: 16px;
+  --s4: 24px; --s5: 36px; --s6: 56px;
+
+  /* ── Type: system stack, no webfonts ── */
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+
+  --size-body:    18px;   /* deliberately larger than the Observer's 16 */
+  --size-lede:    20px;
+  --size-sm:      15px;
+  --size-fine:    13.5px;
+  --size-num:     34px;   /* the phone numbers on the crisis page */
+
+  --leading-body: 1.6;
+  --leading-tight:1.2;
+
+  /* ── Radii, motion, layout ── */
+  --radius-1: 4px;
+  --radius-2: 10px;
+  --tap:      56px;       /* minimum tap target — WCAG-generous on purpose */
+  --dur:      .15s;
+  --wrap:     720px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink:          #e8edf2;
+    --ink-soft:     #a2aeba;
+    --paper:        #10141a;
+    --paper-dark:   #1a2028;
+    --surface-card: #1a2028;
+    --hair:         #2c343e;
+    --border-warm:  #3a434f;
+    --brand:        #56c4d0;
+    --brand-press:  #7ad4de;
+    --brand-bg:     #10323a;
+    --danger:       #ff6b5f;
+    --danger-press: #ff8a80;
+    --danger-bg:    #3a1512;
+    --verified:     #6fcf8f;
+    --stale:        #e0bd6a;
+    --stale-bg:     #3a2f14;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8edf2; --ink-soft: #a2aeba;
+  --paper: #10141a; --paper-dark: #1a2028; --surface-card: #1a2028;
+  --hair: #2c343e; --border-warm: #3a434f;
+  --brand: #56c4d0; --brand-press: #7ad4de; --brand-bg: #10323a;
+  --danger: #ff6b5f; --danger-press: #ff8a80; --danger-bg: #3a1512;
+  --verified: #6fcf8f; --stale: #e0bd6a; --stale-bg: #3a2f14;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--size-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); }
+
+/* Keyboard-only focus, always visible, never removed. */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.skip {
+  position: absolute; left: -9999px;
+  background: var(--paper); color: var(--ink); padding: var(--s3);
+}
+.skip:focus { left: var(--s3); top: var(--s3); z-index: 100; }
+
+/* ── CRISIS PAGE ──────────────────────────────────────────────
+   Every rule here is load-bearing for someone in distress.
+   Tap targets are --tap (56px) minimum. Contrast is AAA on the
+   number itself. Nothing depends on JavaScript. */
+
+body.urgence { background: var(--paper); }
+
+.urgence-head {
+  max-width: var(--wrap); margin: 0 auto;
+  padding: var(--s4) var(--s3) var(--s3);
+}
+.urgence-head .back {
+  display: inline-block; font-size: var(--size-sm);
+  text-decoration: none; margin-bottom: var(--s3);
+  min-height: 44px; line-height: 44px;
+}
+.urgence-head h1 {
+  margin: 0 0 var(--s2);
+  font-size: 30px; line-height: var(--leading-tight);
+}
+.urgence-head .lede { margin: 0; color: var(--ink-soft); font-size: var(--size-sm); }
+
+#lignes, #lines { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--s3) var(--s6); }
+
+.crise {
+  display: flex; align-items: center; gap: var(--s3);
+  min-height: var(--tap);
+  padding: var(--s3);
+  margin-bottom: var(--s2);
+  background: var(--surface-card);
+  border: 2px solid var(--hair);
+  border-radius: var(--radius-2);
+  text-decoration: none; color: var(--ink);
+  transition: border-color var(--dur), background var(--dur);
+}
+.crise:hover, .crise:focus-visible { border-color: var(--brand); background: var(--brand-bg); }
+.crise:active { transform: translateY(1px); }
+
+.crise-num {
+  flex: none; min-width: 104px; text-align: center;
+  font-size: var(--size-num); font-weight: 700;
+  line-height: 1.05; letter-spacing: -.01em;
+  color: var(--brand);
+}
+.crise-lbl { display: flex; flex-direction: column; gap: 2px; }
+.crise-lbl strong { font-size: var(--size-body); }
+.crise-lbl span { font-size: var(--size-fine); color: var(--ink-soft); line-height: 1.4; }
+
+/* 911 is the only red thing in the product. */
+.crise-911 { border-color: var(--danger); background: var(--danger-bg); }
+.crise-911 .crise-num { color: var(--danger); }
+.crise-911:hover, .crise-911:focus-visible { border-color: var(--danger-press); background: var(--danger-bg); }
+
+.note {
+  margin: var(--s4) 0 0; padding: var(--s3);
+  background: var(--paper-dark); border-radius: var(--radius-2);
+  font-size: var(--size-sm); color: var(--ink-soft);
+}
+
+#local-crise { margin-top: var(--s5); }
+#local-crise h2 { font-size: 20px; margin: 0 0 var(--s2); }
+
+.urgence-foot {
+  max-width: var(--wrap); margin: 0 auto;
+  padding: var(--s4) var(--s3) var(--s6);
+  border-top: 1px solid var(--hair);
+  font-size: var(--size-fine); color: var(--ink-soft);
+}
+
+/* ── HOME / SHELL ─────────────────────────────────────────── */
+
+.shell { max-width: var(--wrap); margin: 0 auto; padding: var(--s4) var(--s3) var(--s6); }
+
+.cc-mark {
+  font-size: 22px; font-weight: 700; letter-spacing: -.01em;
+  text-decoration: none; color: var(--ink); display: inline-block;
+}
+.cc-mark em { color: var(--brand); font-style: normal; }
+
+/* The crisis entry point. Present in the HTML at first paint on every
+   view — never rendered by JS, never below the fold. */
+.sos {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s3); min-height: var(--tap);
+  margin: var(--s4) 0;
+  padding: var(--s3) var(--s4);
+  background: var(--danger); color: #fff;
+  border-radius: var(--radius-2);
+  text-decoration: none; font-weight: 700; font-size: 19px;
+}
+.sos:hover, .sos:focus-visible { background: var(--danger-press); }
+.sos small { display: block; font-weight: 400; font-size: var(--size-fine); opacity: .92; }
+
+.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s2); }
+.cat {
+  display: flex; align-items: center; gap: var(--s2);
+  min-height: var(--tap); padding: var(--s3);
+  background: var(--surface-card); border: 1px solid var(--hair);
+  border-radius: var(--radius-2); text-decoration: none; color: var(--ink);
+  font-size: var(--size-sm); font-weight: 600;
+}
+.cat:hover, .cat:focus-visible { border-color: var(--brand); background: var(--brand-bg); }
+
+.disclaimer {
+  margin-top: var(--s5); padding: var(--s3);
+  border-left: 4px solid var(--stale); background: var(--stale-bg);
+  border-radius: var(--radius-1);
+  font-size: var(--size-fine); color: var(--ink);
+}
+
+.verified { color: var(--verified); font-size: var(--size-fine); }
+.is-stale { color: var(--stale); font-size: var(--size-fine); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

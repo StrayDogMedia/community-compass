@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Need help now — Community Compass</title>
+<meta name="description" content="Emergency and 24/7 crisis lines serving the Haut-Saint-Laurent.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/crisis.css">
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  CRITICAL PAGE — READ BEFORE EDITING
+  Mirror of /fr/urgence/. Same rules apply:
+
+  1. Never add a <script> tag to this page.
+  2. Never make a number here depend on a build, a fetch, or a JSON file.
+  3. Never add a number without verifying it against the operator's OWN
+     site on the day you add it, and recording the source + date here.
+  4. Precached by the service worker at install.
+
+  VERIFIED NUMBERS — see /fr/urgence/index.html for full sources.
+  911 · 988 · 811 · 1-866-APPELLE — all verified 2026-08-01.
+  NEXT RE-VERIFICATION DUE: 2026-11-01
+  ═══════════════════════════════════════════════════════════════════
+-->
+</head>
+<body class="urgence">
+
+<a class="skip" href="#lines">Skip to the numbers</a>
+
+<header class="urgence-head">
+  <a class="back" href="/" aria-label="Back to home">← Community Compass</a>
+  <h1>Need help now</h1>
+  <p class="lede">These lines answer 24 hours a day, every day. Calls are free and confidential.</p>
+</header>
+
+<main id="lines">
+
+  <a class="crise crise-911" href="tel:911">
+    <span class="crise-num">911</span>
+    <span class="crise-lbl">
+      <strong>Immediate danger</strong>
+      <span>Emergency — police, ambulance, fire</span>
+    </span>
+  </a>
+
+  <a class="crise" href="tel:988">
+    <span class="crise-num">988</span>
+    <span class="crise-lbl">
+      <strong>Thoughts of suicide, or in distress</strong>
+      <span>Suicide Crisis Helpline · call or text · English and French</span>
+    </span>
+  </a>
+
+  <a class="crise" href="tel:811">
+    <span class="crise-num">811</span>
+    <span class="crise-lbl">
+      <strong>Need to talk to someone</strong>
+      <span>Info-Social — press 2 · free psychosocial counselling</span>
+    </span>
+  </a>
+
+  <a class="crise" href="tel:18662773553">
+    <span class="crise-num">1&nbsp;866<br>APPELLE</span>
+    <span class="crise-lbl">
+      <strong>Québec suicide prevention line</strong>
+      <span>1 866 277-3553 · for yourself or someone you care about</span>
+    </span>
+  </a>
+
+  <p class="note">
+    If you are not sure who to call, dial <strong>811</strong> and choose
+    option&nbsp;2. They will point you to the right resource.
+  </p>
+
+  <section id="local-crise" hidden>
+    <h2>Local organisations open 24/7</h2>
+    <div id="local-crise-list"></div>
+  </section>
+
+</main>
+
+<footer class="urgence-foot">
+  <p>
+    Community Compass is an independent directory. It is not affiliated with
+    any municipality or public body.
+    <a href="/en/about/">About and limitations</a>
+  </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "name": "Boussole communautaire / Community Compass",
+  "short_name": "Boussole",
+  "description": "Répertoire des ressources communautaires du Haut-Saint-Laurent. Community services directory for the Haut-Saint-Laurent.",
+  "lang": "fr-CA",
+  "dir": "ltr",
+  "start_url": "/?src=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f5f6b",
+  "categories": [
+    "social",
+    "health",
+    "government"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Besoin d'aide maintenant",
+      "short_name": "Urgence",
+      "description": "Lignes de crise 24/7",
+      "url": "/fr/urgence/?src=shortcut",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Need help now",
+      "short_name": "Emergency",
+      "description": "24/7 crisis lines",
+      "url": "/en/emergency/?src=shortcut",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

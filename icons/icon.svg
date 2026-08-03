@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Community Compass">
+  <rect width="512" height="512" rx="96" fill="#0f5f6b"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#ffffff" stroke-width="18" opacity=".55"/>
+  <path d="M256 116 L300 256 L256 396 L212 256 Z" fill="#ffffff"/>
+  <path d="M116 256 L256 212 L396 256 L256 300 Z" fill="#ffffff" opacity=".62"/>
+  <circle cx="256" cy="256" r="26" fill="#0f5f6b" stroke="#ffffff" stroke-width="14"/>
+</svg>

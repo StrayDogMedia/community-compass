@@ -310,3 +310,12 @@ h1 { font-size: 1.6rem; margin: 0 0 6px; color: var(--teal-dark); }
   text-align: center;
 }
 .site-footer p { margin: 4px 0; }
+
+/* ── noscript fallback ──
+   Rendered only when JavaScript is unavailable. Styles live here rather than
+   in a style="" attribute so the Content-Security-Policy can stay strict
+   (style-src 'self' blocks inline style attributes). */
+.noscript-fallback { padding: 2rem 1.25rem; text-align: center; line-height: 1.7; }
+.noscript-fallback p { margin: 0 0 .75rem; }
+.noscript-fallback a { font-weight: 700; }
+.noscript-note { font-size: .9rem; opacity: .75; }
