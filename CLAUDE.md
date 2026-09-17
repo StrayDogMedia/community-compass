@@ -47,8 +47,28 @@ must shout on any slug removal or rename.
 
 ## Design system
 
-`app/app.css` is the single source of truth for tokens — pages must **not**
-re-declare `:root` (that drift bug already bit the Observer site).
+**`css/crisis.css` is the single source of truth for tokens.** Despite the
+name it is the design system, not just the crisis page's stylesheet: it holds
+`:root`, the dark-mode mechanism, the crisis-page rules and the `.prose` rules
+the about pages use. It is self-contained so those pages never depend on the
+app, and it is loaded **first** by `index.html`.
+
+`css/styles.css` is the application skin (header, wizard, directory, org
+cards) and declares **no `:root` tokens of its own** — it consumes the ones
+above and adds only `#app`-scoped extras. Pages must not re-declare `:root`
+(that drift bug already bit the Observer site, and it bit this repo too: the
+July app skin and the August design system were two different palettes until
+2026-08-03).
+
+Two token traps worth knowing:
+
+- **`--brand` inverts in dark mode** (deep teal → light cyan). Any surface
+  painted with it needs a matching foreground, which is what the `#app`-scoped
+  `--btn-fg` / `--on-danger` / `--header-bg` exist for. White-on-brand fails
+  contrast in dark mode.
+- **`style-src 'self'` blocks inline `style=""` attributes**, not just
+  `<style>` blocks. Anything visual must be a class. The about pages carried
+  14 inline styles each that never applied in production.
 
 - **System fonts only, no webfonts.** Removes a third-party origin, a
   render-blocking dependency on rural 3G, a service-worker cache entry, and a
@@ -64,11 +84,14 @@ re-declare `:root` (that drift bug already bit the Observer site).
 
 ## Rendering discipline
 
-`app/app.js` renders third-party-authored text, so: **`textContent` only, never
-`innerHTML`**. Phone numbers become `tel:` links from a sanitised digit string.
-Website links are whitelisted to http(s). Every failure path leaves the static
-HTML fallback standing — a blank category grid is fine, a broken crisis page is
-not.
+`js/app.js` renders third-party-authored text. It builds HTML strings and
+assigns them with `innerHTML`, so **every interpolated value must go through
+`esc()`** — there are no exceptions in the file today and there must not be
+one added. Phone numbers become `tel:` links from a sanitised digit string.
+Website links are whitelisted to `http(s)` before they are rendered, so a
+`javascript:` URL arriving from a Notion text field cannot become a live link.
+Every failure path leaves the static HTML fallback standing — a blank category
+grid is fine, a broken crisis page is not.
 
 ## Hosting
 

@@ -18,9 +18,18 @@
       navDir: "Répertoire",
       navAbout: "À propos",
       crisisLabel: "Besoin d'aide immédiate?",
-      crisisEmergency: "Urgence : 911",
-      crisisSuicide: "Crise / idées suicidaires : 988 (appel ou texto)",
-      crisisInfoSocial: "Info-Social : 811, option 2",
+      // Short by design: the strip is sticky, so every extra word is a row of
+      // screen taken from the directory. The full wording is one tap away on
+      // the static crisis page.
+      crisisEmergency: "Urgence",
+      crisisSuicide: "Crise · suicide",
+      crisisInfoSocial: "Info-Social",
+      crisisAll: "Toutes les lignes",
+      crisisPath: "/fr/urgence/",
+      aboutPath: "/fr/a-propos/",
+      aboutLimits: "À propos et limites",
+      actCall: "Appeler",
+      actSite: "Site web",
       demoBanner: "Version de démonstration — les coordonnées proviennent de sources publiques et restent à confirmer auprès des organismes.",
       stepOf: (n) => `Étape ${n} de 3`,
       w1Title: "De quel type d'aide avez-vous besoin?",
@@ -82,9 +91,15 @@
       navDir: "Directory",
       navAbout: "About",
       crisisLabel: "Need help right now?",
-      crisisEmergency: "Emergency: 911",
-      crisisSuicide: "Suicide crisis: 988 (call or text)",
-      crisisInfoSocial: "Info-Social: 811, option 2",
+      crisisEmergency: "Emergency",
+      crisisSuicide: "Suicide crisis",
+      crisisInfoSocial: "Info-Social",
+      crisisAll: "All crisis lines",
+      crisisPath: "/en/emergency/",
+      aboutPath: "/en/about/",
+      aboutLimits: "About & limits",
+      actCall: "Call",
+      actSite: "Website",
       demoBanner: "Demo version — contact details come from public sources and still need to be confirmed with each organization.",
       stepOf: (n) => `Step ${n} of 3`,
       w1Title: "What kind of help do you need?",
@@ -146,9 +161,18 @@
       navDir: "Directorio",
       navAbout: "Acerca de",
       crisisLabel: "¿Necesita ayuda ahora mismo?",
-      crisisEmergency: "Emergencia: 911",
-      crisisSuicide: "Crisis / ideas suicidas: 988 (llamada o texto)",
-      crisisInfoSocial: "Info-Social: 811, opción 2",
+      crisisEmergency: "Emergencia",
+      crisisSuicide: "Crisis · suicidio",
+      crisisInfoSocial: "Info-Social",
+      crisisAll: "Todas las líneas de urgencia",
+      // No /es/urgencia/ page exists yet — the Spanish crisis page is the
+      // first thing to hand-translate. Until it does, point at the French
+      // page: it is number-forward and legible without reading French.
+      crisisPath: "/fr/urgence/",
+      aboutPath: "/fr/a-propos/",
+      aboutLimits: "Acerca de y límites",
+      actCall: "Llamar",
+      actSite: "Sitio web",
       demoBanner: "Versión de demostración — los datos de contacto provienen de fuentes públicas y todavía deben confirmarse con cada organismo.",
       stepOf: (n) => `Paso ${n} de 3`,
       w1Title: "¿Qué tipo de ayuda necesita?",
@@ -339,13 +363,15 @@
     `;
   }
 
+  // Sticky. The strip also links out to the static crisis page, which is the
+  // zero-JS escape hatch — if this app is what failed, that page still works.
   function renderCrisisStrip() {
     return `
       <div class="crisis-strip" role="region" aria-label="${esc(t("crisisLabel"))}">
-        <strong>${esc(t("crisisLabel"))}</strong>
-        <span><a href="tel:911">${esc(t("crisisEmergency"))}</a></span>
-        <span><a href="tel:988">${esc(t("crisisSuicide"))}</a></span>
-        <span><a href="tel:811">${esc(t("crisisInfoSocial"))}</a></span>
+        <a href="tel:911"><b>911</b> ${esc(t("crisisEmergency"))}</a>
+        <a href="tel:988"><b>988</b> ${esc(t("crisisSuicide"))}</a>
+        <a href="tel:811"><b>811</b> ${esc(t("crisisInfoSocial"))}</a>
+        <a class="crisis-more" href="${esc(t("crisisPath"))}">${esc(t("crisisAll"))} &rarr;</a>
       </div>
     `;
   }
@@ -356,7 +382,12 @@
     const steps = { 1: renderStep1, 2: renderStep2, 3: renderStep3 };
     return `
       <section class="wizard" aria-live="polite">
-        <p class="step-indicator">${esc(t("stepOf")(w.step))}</p>
+        <div class="wizard-progress">
+          <p class="step-indicator">${esc(t("stepOf")(w.step))}</p>
+          <span class="wizard-progress-track" aria-hidden="true">
+            ${[1, 2, 3].map((n) => `<span class="${n <= w.step ? "on" : ""}"></span>`).join("")}
+          </span>
+        </div>
         ${steps[w.step]()}
         <div class="wizard-nav">
           ${w.step > 1 ? `<button class="btn ghost" data-action="wizard-back">${esc(t("back"))}</button>` : ""}
@@ -489,6 +520,20 @@
       : (o.services.fr && o.services.fr.length ? o.services.fr : (o.services.en || []));
     const row = (label, valueHtml) => valueHtml
       ? `<div class="detail-row"><dt>${esc(label)}</dt><dd>${valueHtml}</dd></div>` : "";
+
+    // Websites are whitelisted to http(s). This data is third-party authored
+    // and regenerated from Notion — a javascript: URL in a text field must
+    // never become a live link here.
+    const site = o.website && /^https?:\/\//i.test(o.website) ? o.website : "";
+    const tel = o.phone ? o.phone.replace(/[^\d+]/g, "") : "";
+
+    // Calling is the point of a directory, so the number is a full-size
+    // button on the face of the card rather than a row inside the disclosure.
+    const actions = [
+      tel ? `<a class="act" href="tel:${esc(tel)}">&#9742; ${esc(t("actCall"))} ${esc(o.phone)}</a>` : "",
+      site ? `<a class="act secondary" href="${esc(site)}" target="_blank" rel="noopener">${esc(t("actSite"))} &#8599;</a>` : ""
+    ].join("");
+
     return `
       <article class="org-card">
         <div class="org-head">
@@ -504,6 +549,7 @@
         }).join(" ")}</p>
         <p class="org-desc">${esc(loc(o.desc))}</p>
         <p class="org-loc">📍 ${esc(t("basedIn"))} ${esc(o.basedIn)}</p>
+        ${actions ? `<div class="org-actions">${actions}</div>` : ""}
         <details>
           <summary>${esc(t("cardDetails"))}</summary>
           <div class="org-details">
@@ -511,9 +557,8 @@
             <ul>${services.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
             <dl>
               ${row(t("cardAddress"), o.address ? esc(o.address) : "")}
-              ${row(t("cardPhone"), o.phone ? `<a href="tel:${esc(o.phone.replace(/[^\d+]/g, ""))}">${esc(o.phone)}</a>` : "")}
               ${row(t("cardEmail"), o.email ? `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : "")}
-              ${row(t("cardWebsite"), o.website ? `<a href="${esc(o.website)}" target="_blank" rel="noopener">${esc(o.website.replace(/^https?:\/\//, ""))}</a>` : "")}
+              ${row(t("cardWebsite"), site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${esc(site.replace(/^https?:\/\//, ""))}</a>` : "")}
               ${row(t("cardHours"), esc(loc(o.hours)))}
               ${row(t("cardCost"), esc(loc(o.cost)))}
               ${row(t("cardLangs"), o.languages.map((l) => t("langNames")[l] || l).join(" · "))}
@@ -531,6 +576,10 @@
         <h1>${esc(t("aboutTitle"))}</h1>
         ${t("aboutBody").map((p) => `<p>${esc(p)}</p>`).join("")}
         <p class="credit">${esc(t("aboutCredit"))}</p>
+        <div class="about-links">
+          <a class="btn ghost" href="${esc(t("aboutPath"))}">${esc(t("aboutLimits"))}</a>
+          <a class="btn ghost" href="${esc(t("crisisPath"))}">${esc(t("crisisAll"))}</a>
+        </div>
       </section>
     `;
   }
@@ -541,6 +590,10 @@
         <div class="container">
           <p>${esc(t("footerDisclaimer"))}</p>
           <p>🧭 ${esc(t("appName"))} · ${esc(t("aboutCredit"))}</p>
+          <nav class="footer-links" aria-label="${esc(t("navAbout"))}">
+            <a href="${esc(t("crisisPath"))}">${esc(t("crisisAll"))}</a>
+            <a href="${esc(t("aboutPath"))}">${esc(t("aboutLimits"))}</a>
+          </nav>
         </div>
       </footer>
     `;

@@ -255,6 +255,29 @@ body.urgence { background: var(--paper); }
 .verified { color: var(--verified); font-size: var(--size-fine); }
 .is-stale { color: var(--stale); font-size: var(--size-fine); }
 
+/* ── ABOUT / LEGAL PROSE ──────────────────────────────────────
+   These pages ship under `style-src 'self'`, which blocks inline
+   style="" ATTRIBUTES as well as <style> blocks. The about pages
+   originally carried their headings and margins as inline styles,
+   so none of it applied in production — they rendered as bare
+   default HTML. Anything visual on those pages must be a class. */
+
+.prose { max-width: 62ch; }
+.prose h1 {
+  margin: var(--s5) 0 var(--s3);
+  font-size: 26px; line-height: var(--leading-tight);
+}
+.prose h2 { margin: var(--s5) 0 var(--s2); font-size: 19px; }
+.prose p  { margin: 0 0 var(--s3); }
+.prose ul { margin: 0 0 var(--s3); padding-left: var(--s4); }
+.prose li { margin-bottom: var(--s1); }
+.prose .fine {
+  margin-top: var(--s5); padding-top: var(--s3);
+  border-top: 1px solid var(--hair);
+  font-size: var(--size-fine); color: var(--ink-soft);
+}
+.prose .fine a { font-weight: 600; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }

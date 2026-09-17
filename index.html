@@ -6,10 +6,15 @@
   <title>Boussole communautaire — Haut-Saint-Laurent</title>
   <meta name="description" content="Trouver de l'aide dans le Haut-Saint-Laurent : aide alimentaire, santé mentale, dépendances, familles, logement et plus. / Finding help in the Haut-Saint-Laurent.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
-  <meta name="theme-color" content="#0f5f6b">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0f5f6b">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161d25">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/styles.css">
+  <!-- crisis.css FIRST: it is the single source of truth for design tokens.
+       styles.css is the app skin and declares no :root tokens of its own —
+       that separation is what stops the two layers drifting apart again. -->
+  <link rel="stylesheet" href="/css/crisis.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
   <div id="app"></div>
