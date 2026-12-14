@@ -19,7 +19,7 @@
    GitHub Pages cannot do that, which is one reason this project is on
    Cloudflare Pages. */
 
-const CACHE_VERSION = 'cc-v2';   /* v2: app re-skinned onto the crisis.css tokens */
+const CACHE_VERSION = 'cc-v3';   /* v3: Popote Mobile Huntingdon card updated from provider pages */
 const PRECACHE = `${CACHE_VERSION}-precache`;
 const RUNTIME  = `${CACHE_VERSION}-runtime`;
 

@@ -618,14 +618,14 @@ const CC_ORGS = [
     name: "Popote Mobile Huntingdon (popote roulante)",
     categories: ["food", "seniors"],
     desc: {
-      fr: "Livraison à domicile de repas maison chauds, froids et congelés pour les aînés et les personnes en perte d'autonomie ou en convalescence de Huntingdon et des environs.",
-      en: "Home delivery of hot, cold and frozen homemade meals for seniors and people in convalescence or losing autonomy in Huntingdon and surrounding areas.",
-      es: "Entrega a domicilio de comidas caseras calientes, frías y congeladas para personas mayores o en convalecencia de Huntingdon y alrededores."
+      fr: "La Popote Mobile Huntingdon livre des repas aux personnes de 55 ans et plus et aux personnes en perte d'autonomie dans la région de Huntingdon. Appelez le 450 264-3868 pour confirmer la disponibilité, le secteur desservi et le coût.",
+      en: "Popote Mobile Huntingdon delivers meals to adults 55 and older and people experiencing loss of autonomy in the Huntingdon area. Call 450-264-3868 to confirm availability, delivery coverage and cost.",
+      es: "La Popote Mobile Huntingdon entrega comidas a personas de 55 años o más y a personas con pérdida de autonomía en la zona de Huntingdon. Llame al 450 264-3868 para confirmar la disponibilidad, la zona de entrega y el costo."
     },
     services: {
-      fr: ["Livraison de repas maison à domicile", "Repas chauds, froids et congelés", "Livraison lundi et mercredi, de septembre à mai", "Contact social régulier avec des bénévoles"],
-      en: ["Home delivery of homemade meals", "Hot, cold and frozen meals", "Delivery Mondays and Wednesdays, September to May", "Regular social contact with volunteers"],
-      es: ["Entrega de comidas caseras a domicilio", "Comidas calientes, frías y congeladas", "Entrega lunes y miércoles, de septiembre a mayo", "Contacto social regular con voluntarios"]
+      fr: ["Repas préparés et livrés à domicile", "Ramassage possible", "Menu du mois en ligne : heures de ramassage et de livraison, date limite de commande"],
+      en: ["Meals prepared and delivered to your home", "Pickup available", "Monthly menu online: pickup and delivery times, ordering deadline"],
+      es: ["Comidas preparadas y entregadas a domicilio", "Posibilidad de recoger", "Menú del mes en línea: horarios de recogida y entrega, fecha límite de pedido"]
     },
     clientele: ["senior", "adult"],
     basedIn: "Huntingdon",
@@ -633,18 +633,22 @@ const CC_ORGS = [
     address: "4, rue Lorne, suite 106, Huntingdon (Québec) J0S 1H0",
     phone: "450 264-3868",
     email: "pmhuntingdonmow@gmail.com",
-    website: "",
+    website: "https://pmhuntingdonmow.com/menu-du-mois/",
     hours: {
-      fr: "Lun et mer 8 h 30–12 h 30, de septembre à mai",
-      en: "Mon and Wed 8:30 a.m.–12:30 p.m., September to May",
-      es: "Lun y mié 8:30–12:30, de septiembre a mayo"
+      fr: "Voir le menu du mois en ligne pour les heures de ramassage et de livraison et la date limite de commande",
+      en: "See the monthly menu online for pickup, delivery and ordering times",
+      es: "Consulte el menú del mes en línea para los horarios de recogida, entrega y pedido"
     },
     languages: ["fr", "en"],
-    cost: { fr: "Contribution par repas", en: "Fee per meal", es: "Contribución por comida" },
+    cost: { fr: "Appelez pour connaître les tarifs", en: "Call for pricing", es: "Llame para conocer las tarifas" },
     crisis: false,
     verified: false,
     confidence: "medium",
-    source: "https://cabvalleyfield.com/popote-roulante-de-huntingdon/"
+    // Provider pages checked 2026-12-14: contact (address, phone, email),
+    // home (55+ and loss of autonomy), monthly menu (schedule, call for pricing).
+    // Schedule changes month to month: link the menu, never hard-code days.
+    // Coverage ("serves"), rates and holiday exceptions remain unverified.
+    source: "https://pmhuntingdonmow.com/contact/ ; https://pmhuntingdonmow.com/ ; https://pmhuntingdonmow.com/menu-du-mois/ ; https://cabvalleyfield.com/popote-roulante-de-huntingdon/"
   },
 
   // ============ LOGEMENT / HOUSING ============
